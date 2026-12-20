@@ -17,6 +17,7 @@ Desktop.ini
 
 # Dependencies, generated output and logs
 node_modules/
+.formatter-cache/
 dist/
 coverage/
 *.log
