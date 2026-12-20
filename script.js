@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 
 // The photo catalogue lives in photos.js; UI state stays here.
 const $ = (id) => document.getElementById(id);
@@ -12,8 +12,14 @@ const lightRendering = Boolean(
   navigator.connection?.saveData ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4),
 );
-const asset = (photo) => `assets/${photo.id}.jpg`;
-const previewAsset = (id, width = 1280) => `assets/${id}-${width}.webp`;
+const asset = (photo) =>
+  photo.id === "awakening"
+    ? "assets/cinematics/awakening-original.png"
+    : `assets/${photo.id}.jpg`;
+const previewAsset = (id, width = 1280) =>
+  id === "awakening"
+    ? `assets/cinematics/awakening-${width}.webp`
+    : `assets/${id}-${width}.webp`;
 root.dataset.rendering = lightRendering ? "light" : "full";
 const fieldGuide = {
   lion: {
@@ -88,6 +94,7 @@ let visionEnabled = false;
 let toastTimer;
 let viewerVersion = 0;
 let viewerClosing = false;
+let discoveryPredicate = () => true;
 function animate(element, frames, options = {}) {
   if (motionPreference.matches || !element.animate) return null;
   return element.animate(frames, {
@@ -179,6 +186,7 @@ function toggleSaved(id) {
   });
   $("saved-count").textContent = saved.size;
   if (dialog.open) setHeart($("lightbox-save"), viewerPhotos[activeIndex].id);
+  document.dispatchEvent(new CustomEvent("wildora:saved"));
   notify(existed ? "Removed from your collection" : "Saved to your collection");
 }
 function renderGallery() {
@@ -199,6 +207,7 @@ function renderGallery() {
       .toLowerCase();
     return (
       matchesCategory &&
+      discoveryPredicate(photo) &&
       (!savedOnly || saved.has(photo.id)) &&
       (!query || searchable.includes(query))
     );
@@ -288,8 +297,10 @@ function renderGallery() {
     button.classList.toggle("active", selected);
     button.setAttribute("aria-pressed", String(selected));
   });
+  document.dispatchEvent(new CustomEvent("wildora:gallery"));
 }
 function resetFilters() {
+  document.dispatchEvent(new CustomEvent("wildora:reset"));
   currentCategory = "All";
   savedOnly = false;
   search.value = "";
@@ -340,7 +351,15 @@ setTheme(storage.read("wildora-theme", "dark") === "light" ? "light" : "dark");
 $("theme").addEventListener("click", () =>
   setTheme(root.dataset.theme === "dark" ? "light" : "dark"),
 );
-const heroPhotos = photos.slice(0, 4);
+const heroPhotos = [
+  {
+    id: "awakening",
+    title: "The Untamed Realm",
+    habitat: "Original generated rainforest",
+    animal: "Black panther artwork",
+  },
+  ...photos.slice(0, 3),
+];
 let heroIndex = 0;
 let heroTimer;
 function showHero(index, initial = false) {
@@ -355,9 +374,14 @@ function showHero(index, initial = false) {
         'image-set(url("a.webp") type("image/webp"))',
       )
     ) {
-      const preview = previewAsset(photo.id, innerWidth <= 600 ? 640 : 1280);
+      const preview = previewAsset(
+        photo.id,
+        photo.id === "awakening" ? 1280 : innerWidth <= 600 ? 640 : 1280,
+      );
+      const fallbackType =
+        photo.id === "awakening" ? "image/png" : "image/jpeg";
       $("hero-image").style.backgroundImage =
-        `image-set(url("${preview}") type("image/webp"), url("${asset(photo)}") type("image/jpeg"))`;
+        `image-set(url("${preview}") type("image/webp"), url("${asset(photo)}") type("${fallbackType}"))`;
     }
     $("hero-image").classList.toggle("hero-lion", photo.id === "lion");
     $("hero-image").classList.remove("changing");
@@ -477,6 +501,9 @@ function changePhoto(delta) {
 function renderViewer() {
   const photo = viewerPhotos[activeIndex];
   if (!photo) return;
+  document.dispatchEvent(
+    new CustomEvent("wildora:view", { detail: { id: photo.id } }),
+  );
   viewerVersion += 1;
   const version = viewerVersion;
   setZoom(1);
@@ -504,7 +531,7 @@ function renderViewer() {
     if (index === activeIndex) button.setAttribute("aria-current", "true");
     const image = document.createElement("img");
     image.src = asset(item);
-    image.srcset = `${previewAsset(item.id, 640)} 640w`;
+    image.srcset = `assets/thumbnails/${item.id}.webp 160w`;
     image.sizes = "58px";
     image.alt = "";
     image.loading = "lazy";
@@ -779,18 +806,18 @@ $("home").addEventListener("pointermove", (event) => {
   if (!finePointer.matches || motionPreference.matches || lightRendering)
     return;
   const rect = $("home").getBoundingClientRect();
-  $("hero-image").style.setProperty(
+  $("home").style.setProperty(
     "--hero-x",
     `${((event.clientX - rect.left) / rect.width - 0.5) * 10}px`,
   );
-  $("hero-image").style.setProperty(
+  $("home").style.setProperty(
     "--hero-y",
     `${((event.clientY - rect.top) / rect.height - 0.5) * 7}px`,
   );
 });
 $("home").addEventListener("pointerleave", () => {
-  $("hero-image").style.setProperty("--hero-x", "0px");
-  $("hero-image").style.setProperty("--hero-y", "0px");
+  $("home").style.setProperty("--hero-x", "0px");
+  $("home").style.setProperty("--hero-y", "0px");
 });
 
 // The sticky expedition image follows the chapter nearest the reading line.
@@ -871,14 +898,14 @@ let introOpener = null;
 let soundContext = null;
 function sessionSeen() {
   try {
-    return sessionStorage.getItem("wildora-intro-seen") === "yes";
+    return sessionStorage.getItem("wildora-x-intro-seen") === "yes";
   } catch {
     return false;
   }
 }
 function rememberIntro() {
   try {
-    sessionStorage.setItem("wildora-intro-seen", "yes");
+    sessionStorage.setItem("wildora-x-intro-seen", "yes");
   } catch {
     /* Playback remains skippable when session storage is blocked. */
   }
@@ -963,7 +990,7 @@ async function playIntro(replay = false) {
   intro.className = "";
   $("intro-title").innerHTML = "The wild<br /><em>is waiting.</em>";
   $("intro-kicker").textContent = "EVERY ENCOUNTER STARTS WITH STILLNESS";
-  $("intro-note").textContent = "A photographic overture";
+  $("intro-note").textContent = "Original generated artwork / cinematic study";
   $("intro-status").textContent = "Preparing the encounter…";
   $("intro-loading").value = 0;
   $("intro-percent").textContent = "0%";
@@ -977,15 +1004,16 @@ async function playIntro(replay = false) {
   let loaded = 0;
   const results = await Promise.all(
     [
-      $("intro-image").currentSrc || "assets/leopard.jpg",
-      previewAsset("lion", innerWidth <= 600 ? 640 : 1280),
+      $("intro-image").currentSrc || "assets/cinematics/awakening-1280.webp",
+      "assets/textures/foreground.webp",
     ].map(async (path) => {
       const success = await loadIntroImage(path);
       if (run === introRun) {
         loaded += 1;
         $("intro-loading").value = loaded * 50;
         $("intro-percent").textContent = `${loaded * 50}%`;
-        $("intro-status").textContent = `${loaded} / 2 photographs processed`;
+        $("intro-status").textContent =
+          `${loaded} / 2 artwork assets processed`;
       }
       return success;
     }),
@@ -998,15 +1026,15 @@ async function playIntro(replay = false) {
     finishIntro();
     return;
   }
-  $("intro-status").textContent = "02 / 02 PHOTOGRAPHS READY";
+  $("intro-status").textContent = "02 / 02 ARTWORK ASSETS READY";
   intro.classList.add("playing");
   if (motionPreference.matches) {
-    $("intro-title").textContent = "WILDORA";
+    $("intro-title").textContent = "WILDORA X";
     $("intro-kicker").textContent = "WELCOME TO THE WILD";
     scheduleIntro(() => finishIntro(true), 1400);
     return;
   }
-  const duration = innerWidth <= 600 || lightRendering ? 6500 : 8000;
+  const duration = innerWidth <= 600 || lightRendering ? 6500 : 9000;
   scheduleIntro(() => {
     $("intro-kicker").textContent = "LOOK CLOSER. FEEL MORE.";
     animate(
@@ -1017,7 +1045,7 @@ async function playIntro(replay = false) {
   }, duration * 0.38);
   scheduleIntro(() => {
     intro.classList.add("reveal-wordmark");
-    $("intro-title").textContent = "WILDORA";
+    $("intro-title").textContent = "WILDORA X";
     $("intro-kicker").textContent = "THE UNTAMED, IN FOCUS";
     $("intro-note").textContent = "Your expedition begins here.";
   }, duration * 0.73);
@@ -1057,3 +1085,32 @@ document
   .forEach((element) => reveal(element));
 updateScroll();
 if (!sessionSeen() && !location.hash) playIntro();
+
+// Optional realm modules use this boundary instead of reaching into UI state.
+window.Wildora = Object.freeze({
+  photos,
+  fieldGuide,
+  get filtered() {
+    return [...filtered];
+  },
+  get currentPhoto() {
+    return viewerPhotos[activeIndex];
+  },
+  get saved() {
+    return new Set(saved);
+  },
+  open(id, button) {
+    if (dialog.open) {
+      viewerPhotos = [...photos];
+      activeIndex = viewerPhotos.findIndex((photo) => photo.id === id);
+      if (activeIndex >= 0) renderViewer();
+    } else openViewer(id, button, photos);
+  },
+  setPredicate(predicate) {
+    discoveryPredicate = predicate;
+    renderGallery();
+  },
+  refresh: renderGallery,
+  setVision,
+  notify,
+});

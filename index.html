@@ -5,33 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="WILDORA — A photographic expedition into the wild. Explore eight extraordinary wildlife portraits."
+      content="WILDORA X — The Untamed Realm. Explore five atmospheric worlds, a real photographic Field Lens and a sourced wildlife guide."
     />
-    <meta name="theme-color" content="#080b09" />
-    <title>WILDORA — Enter the Wild</title>
+    <meta name="theme-color" content="#050806" />
+    <title>WILDORA X — The Untamed Realm</title>
     <link
       rel="preload"
       as="image"
-      href="assets/lion-1280.webp"
+      href="assets/cinematics/awakening-1280.webp"
       type="image/webp"
-      media="(min-width: 601px)"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="assets/lion-640.webp"
-      type="image/webp"
-      media="(max-width: 600px)"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="realm.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="assets/branding/panther-mark.svg"
+    />
+    <meta property="og:title" content="WILDORA X — The Untamed Realm" />
+    <meta
+      property="og:description"
+      content="Enter five atmospheric worlds. Observe, discover and explore the wild."
+    />
+    <meta property="og:image" content="assets/branding/social-preview.jpg" />
+    <meta property="og:type" content="website" />
     <script src="photos.js" defer></script>
     <script src="script.js" defer></script>
+    <script type="module" src="scripts/realm.js"></script>
   </head>
   <body>
     <a class="skip" href="#gallery">Skip to gallery</a>
     <header class="site-header">
       <a class="brand" href="#home" aria-label="Wildora home"
-        >WILDORA<span>.</span></a
+        >WILDORA<sup>X</sup><span>.</span></a
       >
       <nav aria-label="Main navigation">
         <a href="#gallery">Collection</a>
@@ -62,14 +68,20 @@
         <div class="hero-image" id="hero-image" aria-hidden="true"></div>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-atmosphere" aria-hidden="true"></div>
+        <img
+          class="hero-foreground"
+          src="assets/textures/foreground.webp"
+          alt=""
+          aria-hidden="true"
+        />
         <div class="hero-content">
           <p class="eyebrow">A FIELD GUIDE TO WONDER</p>
-          <h1>ENTER<br /><em>THE WILD.</em></h1>
+          <h1>THE WORLD<br />IS STILL<br /><em>WILD.</em></h1>
           <p class="hero-description">
             Some things cannot be tamed.<br />Only witnessed.
           </p>
           <a class="cta magnetic" href="#gallery"
-            >Explore the Wild <span aria-hidden="true">↗</span></a
+            >Begin Expedition <span aria-hidden="true">↗</span></a
           >
         </div>
         <div class="hero-side" aria-hidden="true">
@@ -103,6 +115,65 @@
         </div>
         <div id="hero-progress" class="hero-progress" aria-hidden="true"></div>
       </section>
+      <section
+        class="worlds section-wrap"
+        id="worlds"
+        aria-labelledby="worlds-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">THE UNTAMED REALM / FIVE WORLDS</p>
+            <h2 id="worlds-title">Choose your <em>horizon.</em></h2>
+          </div>
+          <p class="worlds-intro">
+            An atlas of atmosphere.<br />A different rhythm in every realm.
+          </p>
+        </div>
+        <div
+          class="world-nav"
+          role="group"
+          aria-label="Explore environmental worlds"
+        >
+          <button data-world="savanna" aria-pressed="false">
+            01 <span>The Savanna</span>
+          </button>
+          <button data-world="rainforest" aria-pressed="true">
+            02 <span>The Rainforest</span>
+          </button>
+          <button data-world="frozen" aria-pressed="false">
+            03 <span>Frozen Kingdom</span>
+          </button>
+          <button data-world="sky" aria-pressed="false">
+            04 <span>The Sky Realm</span>
+          </button>
+          <button data-world="abyss" aria-pressed="false">
+            05 <span>The Abyss</span>
+          </button>
+        </div>
+        <div class="world-window" data-world="rainforest">
+          <img
+            id="world-art"
+            src="assets/cinematics/awakening-1280.webp"
+            alt="Generated rainforest environment with a black panther"
+            loading="lazy"
+          />
+          <div class="world-weather" aria-hidden="true"></div>
+          <div class="world-copy">
+            <p id="world-label" class="eyebrow">02 / EQUATORIAL ATMOSPHERE</p>
+            <h3 id="world-title">Where the<br /><em>forest breathes.</em></h3>
+            <p id="world-description">
+              Follow the green into a world of secret lives and quiet
+              encounters.
+            </p>
+            <button class="text-link" id="world-explore">
+              Explore this habitat <span>↗</span>
+            </button>
+          </div>
+          <span class="world-art-credit" id="world-art-credit"
+            >ORIGINAL GENERATED ENVIRONMENT / WILDORA X</span
+          >
+        </div>
+      </section>
       <section class="gallery-section section-wrap" id="gallery">
         <div class="section-head">
           <div>
@@ -123,6 +194,83 @@
           Observation mode on. Explore a photograph to zoom and pan. Move over a
           frame to bring its field notes into focus.
         </p>
+        <div
+          class="mode-bar"
+          role="group"
+          aria-label="Gallery viewing experience"
+        >
+          <button data-mode="editorial" aria-pressed="true">Editorial</button
+          ><button data-mode="immersive" aria-pressed="false">Immersive</button
+          ><button data-mode="expedition" aria-pressed="false">
+            Expedition</button
+          ><button data-mode="vision" aria-pressed="false">Wild Vision</button
+          ><button data-mode="spatial" aria-pressed="false">Spatial</button>
+        </div>
+        <div class="discovery-controls">
+          <label
+            >Habitat<select id="habitat-filter">
+              <option value="All">All habitats</option>
+            </select></label
+          >
+          <label
+            >Species range<select id="continent-filter">
+              <option value="All">All continents</option>
+            </select></label
+          >
+          <label
+            >Collection<select id="collection-filter">
+              <option value="all">All encounters</option>
+              <option value="recent">Recently viewed</option>
+              <option value="saved">Favourites</option>
+            </select></label
+          >
+          <button id="surprise" class="text-link">
+            Surprise me <span>↗</span>
+          </button>
+          <button
+            id="field-lens-toggle"
+            class="lens-toggle"
+            aria-pressed="false"
+          >
+            ◎ Field Lens
+          </button>
+        </div>
+        <div id="lens-controls" class="lens-controls" hidden>
+          <p>
+            Move over a photograph to inspect real image detail. On touch, drag
+            the lens; tap the image again to explore it.
+          </p>
+          <label
+            >Magnification
+            <input
+              id="lens-power"
+              type="range"
+              min="1.5"
+              max="4"
+              step="0.5"
+              value="2.5"
+            /><output id="lens-power-value">2.5×</output></label
+          >
+        </div>
+        <p class="range-note">
+          Range filters describe species distribution, not the location where a
+          photograph was taken.
+        </p>
+        <div class="spatial-controls" id="spatial-controls" hidden>
+          <span id="spatial-status"
+            >A photographic exhibition in virtual depth.</span
+          ><label
+            >Depth
+            <input
+              id="spatial-depth"
+              type="range"
+              min="0"
+              max="100"
+              value="55" /></label
+          ><button id="spatial-prev" aria-label="Previous spatial frame">
+            ←</button
+          ><button id="spatial-next" aria-label="Next spatial frame">→</button>
+        </div>
         <div class="toolbar">
           <div
             id="filters"
@@ -303,6 +451,47 @@
           </div>
         </div>
       </section>
+      <section
+        class="field-guide section-wrap"
+        id="field-guide"
+        aria-labelledby="guide-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">THE FIELD GUIDE / KNOW WHAT YOU SEE</p>
+            <h2 id="guide-title">Beyond the <em>frame.</em></h2>
+          </div>
+          <p class="worlds-intro">
+            Curiosity, with a source.<br />Explore the life behind each
+            encounter.
+          </p>
+        </div>
+        <div
+          id="species-tabs"
+          class="species-tabs"
+          role="group"
+          aria-label="Choose an animal record"
+        ></div>
+        <article id="species-panel" class="species-panel" aria-live="polite">
+          <img
+            id="species-image"
+            src="assets/lion-640.webp"
+            alt="Lion portrait"
+            loading="lazy"
+          />
+          <div class="species-copy">
+            <p class="eyebrow" id="species-classification"></p>
+            <h3 id="species-name">Lion</h3>
+            <p id="species-scientific"></p>
+            <dl id="species-facts"></dl>
+            <p id="species-caveat"></p>
+            <div id="species-sources"></div>
+            <button id="guide-photo" class="text-link">
+              Explore this photograph <span>↗</span>
+            </button>
+          </div>
+        </article>
+      </section>
       <section class="about section-wrap" id="about">
         <div class="about-photo">
           <picture
@@ -339,7 +528,7 @@
       </section>
     </main>
     <footer>
-      <a class="brand" href="#home">WILDORA<span>.</span></a
+      <a class="brand" href="#home">WILDORA<sup>X</sup><span>.</span></a
       ><span>© 2026 Shubham Molke</span
       ><a href="PHOTO_CREDITS.md">Photo credits</a
       ><a href="#home">Back to the wild ↑</a>
@@ -426,6 +615,11 @@
           </button>
         </div>
         <div id="thumbnails" aria-label="Photograph thumbnails"></div>
+        <div
+          id="related-photos"
+          class="related-photos"
+          aria-label="Related photographs"
+        ></div>
         <span class="keyboard-tip"
           >← / → navigate · Z zoom · F fullscreen · Drag to pan · Esc
           close</span
@@ -438,18 +632,21 @@
           ><source
             type="image/webp"
             srcset="
-              assets/leopard-640.webp   640w,
-              assets/leopard-1280.webp 1280w
+              assets/cinematics/awakening-640.webp   640w,
+              assets/cinematics/awakening-1280.webp 1280w
             "
-            sizes="(max-width: 600px) 100vw, 60vw" />
-          <img id="intro-image" src="assets/leopard.jpg" alt=""
+            sizes="(max-width: 600px) 1400px, 100vw" />
+          <img
+            id="intro-image"
+            src="assets/cinematics/awakening-original.png"
+            alt=""
         /></picture>
         <div class="intro-fog"></div>
         <div class="intro-grain"></div>
         <div class="intro-cuts"><i></i><i></i><i></i></div>
       </div>
       <div class="intro-top">
-        <span>WILDORA / THE AWAKENING</span>
+        <span>WILDORA X / THE AWAKENING</span>
         <div>
           <button id="intro-sound" aria-pressed="false">Sound off</button
           ><button id="skip-intro">Skip intro ↗</button>
@@ -458,7 +655,7 @@
       <div class="intro-copy">
         <p id="intro-kicker">EVERY ENCOUNTER STARTS WITH STILLNESS</p>
         <h2 id="intro-title">The wild<br /><em>is waiting.</em></h2>
-        <p id="intro-note">A photographic overture</p>
+        <p id="intro-note">Original generated artwork / cinematic study</p>
       </div>
       <div class="intro-bottom">
         <span id="intro-status" role="status">Preparing the encounter…</span
@@ -471,6 +668,17 @@
         ><span id="intro-percent">0%</span>
       </div>
     </dialog>
+    <aside class="sound-console" aria-label="Environmental audio controls">
+      <button id="ambient-toggle" aria-pressed="false">Sound off</button
+      ><label for="ambient-volume">Volume</label
+      ><input
+        id="ambient-volume"
+        type="range"
+        min="0"
+        max="100"
+        value="30"
+      /><span id="ambient-label">Synthesized forest ambience</span>
+    </aside>
     <div id="custom-cursor" aria-hidden="true"><span>VIEW</span></div>
     <div id="toast" role="status" aria-live="polite"></div>
   </body>

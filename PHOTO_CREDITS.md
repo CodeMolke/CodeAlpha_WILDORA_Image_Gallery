@@ -4,7 +4,7 @@ Photographs sourced from Unsplash. See https://unsplash.com/license for its imag
 
 The `*-640.webp` and `*-1280.webp` files are resized, compressed derivatives of the corresponding original JPEGs below. They carry the same photographer attribution. Original JPEGs remain available in the viewer and downloads.
 
-The photographic opening uses `leopard.jpg` (William Warby); the homepage uses `lion.jpg` (Bro Takes Photos). Expedition chapters use the elephant, toucan, bird-of-prey and turtle photographs. No black-panther model or video is bundled. The opening uses an explicitly documented still-photography fallback. Optional ambient audio is synthesized by the project using the Web Audio API; no third-party recording is used.
+The WILDORA X opening and default homepage use original generated rainforest/panther artwork; see [ASSETS.md](ASSETS.md) for provenance and exact prompts. The original wildlife photographs remain in the gallery, hero navigation and expedition. No animated black-panther model or video is bundled. Optional ambient sound is synthesized locally; no third-party recording is used.
 
 | Image        | Photographer       | Source                                                                                                 |
 | ------------ | ------------------ | ------------------------------------------------------------------------------------------------------ |
