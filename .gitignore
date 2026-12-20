@@ -1,0 +1,26 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local editor settings and backup files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies, generated output and logs
+node_modules/
+dist/
+coverage/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
