@@ -1,6 +1,6 @@
-﻿# Browser validation — WILDORA X
+# Browser validation — WILDORA X
 
-Checked on **20 December 2026** using headless Chrome on Windows. Tests run against the actual local static site with Playwright. The reproducible suite is `tests/browser.cjs`; run it with `npm test` after installing the development dependency and a supported browser.
+Checked on **21 December 2026** using headless Chrome on Windows. Tests run against the actual local static site with Playwright. The reproducible suite is `tests/browser.cjs`; run it with `npm test` after installing the development dependency and a supported browser.
 
 ## Passing interaction groups
 
