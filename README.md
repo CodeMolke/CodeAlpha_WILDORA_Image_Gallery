@@ -1,124 +1,109 @@
-# WILDORA X — The Untamed Realm
+﻿# WILDORA X — Beyond the Untamed
 
-![Original WILDORA X rainforest key art](assets/branding/repository-cover.jpg)
+![Original generated rainforest key art](assets/branding/repository-cover.jpg)
 
-An atmospheric wildlife exhibition by **Shubham Molke**. Enter five environmental realms, explore eight credited wildlife photographs, inspect real image detail through the **Field Lens**, and learn from a sourced natural-history guide.
+A wildlife exhibition by **Shubham Molke**, combining eight credited photographs, five original environmental realms, a real photographic **Wild Lens**, a sourced Field Journal and an immersive Animal Portal. Created from the CodeAlpha image-gallery project using HTML, CSS and modular JavaScript.
 
-Built with HTML, CSS, native JavaScript modules, Canvas 2D and browser animation APIs. No backend, API key, remote font or runtime framework is required. The original CodeAlpha image-gallery requirements remain intact.
+## Opening film: current delivery status
 
-## Run
+**The actual running-panther film is not included.** Video generation is not available in this execution environment. The website does not imitate a running animal with a still photograph, delay visitors behind a generic welcome animation, or request a guessed video URL.
 
-Open the folder in VS Code and use **Live Server**, then open `index.html` through its localhost address. Any ordinary static HTTP server also works. Use HTTP rather than double-clicking the file: browser security restrictions can prevent ES modules from loading under `file://`.
+A complete real-video player is implemented. The default `data/cinematic.json` has empty source arrays, so visitors enter the homepage directly. Adding an original or licensed MP4/WebM enables the fullscreen opening and replay option. See [CINEMATIC_BRIEF.md](CINEMATIC_BRIEF.md) for the exact nine-second production brief, local filenames, original run/leap reference stills, encode guidance and activation instructions.
 
-No dependency installation or build is needed to view the site. Node.js and the optional development dependency are only needed for the browser tests.
+Implemented movie behaviour includes muted autoplay, playsinline, pause/resume, mute/volume, real buffering and playback progress, claw-cut logo reveal, smooth end transition, skip, replay, session playback, mobile sources, reduced-motion opt-in and media-error/timeout handling. Video-element behaviour was tested with an encoded synthetic clip, **not a panther movie**.
 
-## The experience
+## Run locally
 
-### The Awakening
+Use VS Code **Live Server** or any static HTTP server, and open `index.html` through its localhost URL. Native modules require an HTTP origin; double-clicking `index.html` under `file://` can block optional modules.
 
-The opening uses original generated rainforest-and-panther artwork, transparent foreground vegetation, layered fog, adaptive firefly-like particles, typography cuts and a dissolve into the homepage. It runs for about nine seconds after assets are ready on capable desktops, with a shorter mobile/data-saving version. Loading progress counts the actual completion of the two requested intro-artwork and foreground image loads, not elapsed time or all gallery assets.
+There is no runtime installation, API key, backend or build step. Node.js dependencies are for development checks only.
 
-Skip the opening at any time, close it with Escape, or replay it in Our Story. It plays once per tab session; section deep links bypass it. Reduced-motion visitors receive a short static welcome. Failed or stalled image loads return visitors to the collection. Sound is off by default and stops when the opening ends or the tab becomes hidden.
+## What changed
 
-**Scope:** this is an original still-art cinematic composition. It is not a rendered panther film, rigged animal animation, or a physically simulated rainforest. There is no fake running/leaping image animation. An anatomically animated chase, paw impacts, leap, animal silhouette wipe and motion-blurred fur require a verified animated asset or original video that is not bundled. See [ASSETS.md](ASSETS.md) for generated artwork, exact prompts, model research and the explicit fallback.
+- A fullscreen rainforest hero with **NATURE / HAS NO / MASTER.**, the requested subtitle, Begin Expedition and Explore Collection actions.
+- A native fullscreen menu with Home, Expedition, Wildlife, Habitats, Field Journal, Collections and About; active-section hints, keyboard focus and mobile navigation.
+- Five original environmental realms: Kingdom of the Savanna, Shadows of the Rainforest, Frozen Frontier, Above the Clouds and Silent Abyss.
+- A five-phase pinned expedition in the order **Rainforest → Savanna → Mountains → Arctic → Ocean**, with crossfades, atmosphere changes and restrained scroll depth. The Arctic remains an environmental study without invented polar-wildlife photographs.
+- Five practical collection modes: Editorial, Immersive, Spatial, Expedition and Contact Sheet. Wild Vision remains an optional observation switch.
+- Functional Wild Lens magnification, Animal Portal, sourced Field Journal, habitat/category/range filters, search, favourites, recents, Surprise Me and related-photo recommendations.
+- User-selectable **Automatic / Ultra / Balanced / Lite** quality and an ambient-motion pause preference.
+- Vercel static configuration that skips dependency installation/build and preserves direct local asset paths.
 
-### Five worlds
+## Collection modes
 
-- **The Savanna:** the local elephant photograph, warm dust-like particles and an open-grassland identity.
-- **The Rainforest:** original generated panther key art, mist and warm firefly-like particles.
-- **The Frozen Kingdom:** original generated polar environmental artwork and drifting snow. No polar animal is invented or added to the photographic collection.
-- **The Sky Realm:** the original bird-of-prey photograph above snowy mountains and cooler atmospheric particles.
-- **The Abyss:** an ocean-inspired realm using the local sea-turtle photograph. The turtle is not described as a deep-sea species.
+| Mode | Use |
+| --- | --- |
+| Editorial | Asymmetrical photography-first grid |
+| Immersive | Large, contained photographs in a cinematic vertical exhibition |
+| Spatial | CSS perspective exhibition with depth and arrow/swipe controls |
+| Expedition | Scroll-driven five-environment journey |
+| Contact Sheet | Compact professional grid for quick browsing |
 
-World buttons change the image, palette, atmospheric particle treatment, contextual copy and optional sound setting. Where photographs exist, “Explore this habitat” applies a real habitat filter. The overview is an environmental atlas, not a map of capture coordinates.
+The modes share the same eight photographs, filters, favourites and theatre. Images remain the visual focus; generated landscapes are separately labelled as artwork.
 
-### Five collection modes
+## Wild Lens
 
-| Mode        | Behaviour                                                                              |
-| ----------- | -------------------------------------------------------------------------------------- |
-| Editorial   | Asymmetrical photography grid with source attribution                                  |
-| Immersive   | Large, contained photographs in a cinematic vertical exhibition                        |
-| Expedition  | Travels to the four-chapter scroll-driven field journal                                |
-| Wild Vision | Observation framing, focus effects and species labels                                  |
-| Spatial     | Horizontal CSS 3D exhibition with adjustable depth, arrow controls and swipe scrolling |
+Enable Wild Lens in the collection controls. It magnifies actual pixels from the original photograph and accounts for cover/contain fit and the photograph's focal position. Magnification is adjustable from 1.5× to 4×.
 
-Spatial mode uses actual CSS perspective transforms, not WebGL or a rigged animal scene. Reduced motion produces a usable flat exhibition. The same photographs, favourites and viewer work across modes.
+- Mouse: move over the photograph; click to open the theatre.
+- Keyboard: focus the photograph and use arrow keys to move the lens; Enter opens the image.
+- Touch: first tap inspects, drag moves the lens, and a second tap opens the image. Scroll outside the frame while the lens is enabled, or disable it for normal one-tap browsing.
 
-### Field Lens
+## Animal Portal and Field Journal
 
-The lens magnifies the actual original photograph under the pointer; it is not a decorative reticle. Background scale and position account for the displayed image's cover/contain fit and focal position. Change magnification from 1.5× to 4×.
+Choose an animal in the Field Journal and select **Enter Animal Portal**, or use the diamond button in the theatre. The original photograph expands into a fullscreen-style habitat interpretation with matching environmental artwork, bounded particles and sourced reference notes. The environment does not claim to show the photograph's capture location.
 
-On desktop, move the pointer over a photograph. With keyboard focus on the photograph, use arrow keys to move the inspection point and Enter to open the viewer. On touch devices, the first tap inspects the image; drag to move the lens, then tap again to open the photograph. Disable the lens to restore normal one-tap viewing. While enabled, dragging inside the photograph controls the lens; scroll from outside the frame.
+The Field Journal includes common/scientific labels, habitat, broad range and carefully scoped natural-history information. Unknown species remain unknown: the bird-of-prey record has no guessed continent or conservation category; toucan/sea-turtle notes remain family/group level; elephant conservation categories distinguish the two species. See [FIELD_GUIDE_SOURCES.md](FIELD_GUIDE_SOURCES.md).
 
-### Discovery and the field guide
+## Discovery
 
-- Category filters, including overlapping groups such as Marine life and Reptiles.
-- Habitat and species-range continent filters, search, reset and empty states.
-- Saved and recently viewed collections, stored locally when browser storage is available.
-- “Surprise me” selects from the current matching collection.
-- Related-photo recommendations rank local photographs by category and habitat; no AI-identification service is used.
-- Eight field-guide records with common/scientific labels, carefully scoped facts, source links and verification notes.
+Search names, captions, habitats and field labels. Combine category, habitat, species-range continent and collection filters. Continent filters describe broad biological ranges, **not capture coordinates**. Empty states and Reset restore a useful path into the collection.
 
-Geographic filters refer to broad biological ranges, not the location where a photograph was taken. The bird of prey has no inferred species or continent. Sea-turtle records stay at group level; the toucan stays at family level. Elephant conservation categories are explicitly separated by species rather than assigned to an unverified photograph. See [FIELD_GUIDE_SOURCES.md](FIELD_GUIDE_SOURCES.md).
+Favourites and recently viewed IDs are stored locally when browser storage is available. Surprise Me selects from the current matching results. Related-photo suggestions use category/habitat similarity from local data; there is no automatic AI identification or external recommendation service.
 
-### Photography theatre
+## Theatre controls
 
-| Action          | Control                                                                |
-| --------------- | ---------------------------------------------------------------------- |
-| Previous / next | Arrow buttons, arrow keys, or horizontal swipe at normal zoom          |
-| Close           | Close button or Escape                                                 |
-| Zoom            | Tap/click the image, `Z`, zoom button, mouse wheel or two-finger pinch |
-| Pan             | Drag while zoomed                                                      |
-| Fullscreen      | `F` or fullscreen button, where supported                              |
-| Save            | Heart button; collections are available in the header and filters      |
-| Download        | Download arrow saves the original JPEG                                 |
+| Action | Control |
+| --- | --- |
+| Previous / next | Arrow buttons, arrow keys or swipe at 1× |
+| Close | Close button or Escape |
+| Zoom | Tap/click image, `Z`, zoom button, mouse wheel or pinch |
+| Pan | Drag while zoomed |
+| Fullscreen | `F` or fullscreen button where supported |
+| Save | Heart button |
+| Download | Original JPEG download arrow |
+| Animal Portal | Diamond button or Field Journal action |
 
-The viewer contains the original image without cropping at 1×. Zoom is bounded between 1× and 4×; navigation resets it. Pinching does not also trigger a swipe. Native dialog focus management and focus restoration keep navigation usable by keyboard. Desktop image expansion uses measured image bounds where animation is supported.
+Zoom is bounded between 1× and 4× and resets on navigation. Pinching does not also swipe. The viewer keeps original aspect ratio at 1×, retains photographer attribution, shows a filmstrip and returns keyboard focus to the opening control.
 
-### Sound
+## Motion, quality and sound
 
-Two opt-in sound controls are provided: an intro chord and a page-level ambient console near the footer, with mute and volume controls. The ambient console synthesizes filtered noise locally and changes its filter with the chosen world. It is an abstract environmental soundscape, not a field recording or a claim of specific wildlife calls. No third-party audio is downloaded. Audio closes when the tab is hidden and is never automatically re-enabled.
+The menu exposes quality and ambient-motion controls. Automatic uses Lite on phones/data-saving or lower-capability devices and Balanced elsewhere. Ultra is an explicit user choice. No GPU fingerprint or WebGL renderer is requested.
 
-## Engineering and accessibility
+| Quality | Particles per active surface | DPR cap |
+| --- | --- | --- |
+| Ultra | 72 | 1.75 |
+| Balanced | 36 | 1.25 |
+| Lite | 10 | 1 |
 
-- Native controls, semantic sections, visible focus rings, icon-button labels, a skip link and live result/save messages.
-- Reduced-motion handling for the intro, parallax, particles, reveal effects and experimental spatial transforms.
-- CSS/Web Animations for transitions; requestAnimationFrame for bounded pointer/scroll work and particles.
-- Canvas resolution capped at 1.5× device pixel ratio, or 1× in light quality. Particle counts are 42 on normal desktops, 18 on phones, and 10 in light quality.
-- Data-saving connections and devices reporting four or fewer logical processors get lighter effects. Fine-pointer hover effects do not run on touch.
-- Canvas rendering pauses outside the viewport or in hidden tabs. Observers, event listeners, audio and animation frames are cleaned up when leaving the page. Back/forward-cache restores preserve their existing state.
-- No WebGL context is created, so no WebGL driver, context-recovery path or downloaded 3D runtime is required. Canvas failure falls back to the static environment and functional gallery.
-- Responsive WebP previews and alpha-preserving foreground art; JPEG originals remain for the viewer and downloads. Gallery images use lazy loading and asynchronous decoding.
-- Direct links to all original photographs remain available without JavaScript. Interactive modes and modules require JavaScript and a static HTTP origin.
+Reduced-motion preferences override automatic movement. Offscreen/hidden canvases stop drawing; state and audio clean up on exit. CSS/Canvas effects enhance a gallery that remains functional without them. No measured 60 FPS guarantee is claimed.
 
-The rendering is intentionally lightweight, but no measured 60 FPS guarantee or universal device certification is claimed.
+The optional footer audio console synthesizes abstract forest/wind/ocean ambience locally. It is muted until a user enables it and includes a volume slider. It is not a field recording, identified wildlife call or fabricated panther footstep track. A supplied movie can carry its own original/licensed sound, still muted by default.
 
-## Source structure
+## Assets and architecture
 
-```text
-index.html                 Semantic sections, controls, intro and viewer
-style.css                  Core responsive gallery and theatre styles
-realm.css                  Worlds, discovery, lens and new gallery modes
-photos.js                  Original eight-photo catalogue and attribution
-script.js                  Core gallery state, gestures, intro and public UI boundary
-scripts/realm.js           Mounts optional realm modules with cleanup
-scripts/discovery.js       Filters, modes, records, recents and recommendations
-scripts/field-lens.js      Actual magnification and pointer/touch/keyboard input
-scripts/environment.js     World switching, adaptive particles and opt-in audio
-scripts/utils.js           Shared listener, quality and storage helpers
-data/field-guide.js        Curated facts, scope notes and source URLs
-assets/                    Original photography and generated artwork
-ASSETS.md                  Asset inventory, generation prompts and limitations
-PHOTO_CREDITS.md           Photographer credits and original sources
-FIELD_GUIDE_SOURCES.md     Natural-history source notes
-tests/browser.cjs          Browser-based interaction and fallback checks
-```
+All required runtime images are local. Responsive WebP previews and small filmstrip thumbnails reduce transfers; documentary JPEG originals remain available for viewing and download. New savanna, mountain and ocean artwork is integrated into worlds, expedition and portals. Generated run/leap keyframes are preproduction references only.
 
-Formatting is kept in the source; no Prettier configuration file is included.
+- [ASSETS.md](ASSETS.md): inventory, generated/photographic distinction and limitations.
+- [ASSET_GENERATION.md](ASSET_GENERATION.md): exact new built-in image-generation prompts.
+- [PHOTO_CREDITS.md](PHOTO_CREDITS.md): original photographer sources.
+- [ARCHITECTURE.md](ARCHITECTURE.md): modules, state/events, lifecycles and rendering budget.
+- [CINEMATIC_BRIEF.md](CINEMATIC_BRIEF.md): requested actual movie, source manifest and integration.
+- [TESTING.md](TESTING.md): honest browser results and remaining manual checks.
+
+Core sources are `index.html`, `style.css`, `realm.css`, `beyond.css`, `photos.js`, `script.js`, `scripts/` and `data/`. `vercel.json` and `.vercelignore` configure static deployment. Formatting is kept directly in the source; no Prettier configuration file is included.
 
 ## Development checks
-
-Requires a current Node.js version supported by Playwright.
 
 ```sh
 npm ci
@@ -127,28 +112,28 @@ npm run check
 npm test
 ```
 
-On Windows, the tests automatically use an installed Chrome or Edge when available. Set `WILDORA_BROWSER` to a browser executable to override detection. Otherwise they use Playwright's Chromium. The test starts its own temporary localhost server, writes screenshots and a JSON report under the ignored `.formatter-cache/test-artifacts/`, and closes its browser/server at completion.
-
-See [TESTING.md](TESTING.md) for actual results and remaining manual checks. Browser emulation is not a substitute for physical iPhone/Safari or Android testing.
+Tests use Playwright and a development-only FFmpeg executable to encode a small synthetic video fixture. The fixture is an animated test pattern, not animal footage. Neither dependency is loaded by the website. Installed Chrome/Edge is detected on Windows; `WILDORA_BROWSER` can override the executable. Browser tests start and stop their own localhost server and write ignored artifacts under `.formatter-cache/test-artifacts/`.
 
 ## Deploy
 
-**Vercel:** import the GitHub repository. Choose **Other** as the framework preset and the directory containing `index.html` as the root. No build command or environment variables are needed; serve the root directory. Development dependencies are optional for hosting. Pushes to the connected production branch deploy automatically.
+**Vercel:** import the GitHub repository and set Root Directory to `./`, where `index.html` lives. `vercel.json` selects Other, skips install/build and serves `.`. No environment variables are needed. Do not point Output Directory at `dist` or an old nested folder.
 
-**GitHub Pages:** publish `main` and `/ (root)` when `index.html` is at the repository root. All runtime paths are relative, including JavaScript imports, so repository subpaths work.
+**GitHub Pages:** publish `main` and `/ (root)` when `index.html` is at repository root. All modules/assets use relative paths.
 
-After deployment, replace the relative `og:image` value with the site's absolute public URL if required by the social platform. `assets/branding/social-preview.jpg` is 1200 × 630; `repository-cover.jpg` is 1280 × 640. The custom SVG favicon is included.
+A failed Vercel deployment leaves the previous production version live. Check the latest deployment and Build Logs if new files such as `beyond.css`, `scripts/cinematic.js` or generated environments return 404. Production is updated only after a successful deployment, not merely by running a local server.
 
 ```sh
 git add .
-git commit -m "Build Wildora X immersive wildlife realm"
+git commit -m "Build Beyond the Untamed experience and real video integration"
 git push
 ```
 
-Suggested GitHub repository description:
+For social platforms that require an absolute `og:image`, set it to the deployed site's full URL for `assets/branding/social-preview.jpg`.
 
-> WILDORA X — An immersive wildlife exhibition with original generated environments, a real Field Lens, five gallery modes and sourced species records. HTML, CSS and JavaScript.
+Suggested GitHub description:
 
-## Credits
+> WILDORA X — Beyond the Untamed. Five wildlife realms, Wild Lens, Animal Portal, a sourced Field Journal and a real-video-ready opening. HTML, CSS and modular JavaScript.
 
-Original project by Shubham Molke for the CodeAlpha Frontend Development Internship. All eight photographs retain their photographers' attribution. Generated environmental artwork is labelled separately and does not imply a real wildlife sighting. See [PHOTO_CREDITS.md](PHOTO_CREDITS.md) and [ASSETS.md](ASSETS.md).
+## Preserved requirements
+
+HTML/CSS gallery, JavaScript navigation, next/previous controls, lightbox, hover effects, smooth transitions, responsive design and category filters remain functional. Original project by Shubham Molke for the CodeAlpha Frontend Development Internship.

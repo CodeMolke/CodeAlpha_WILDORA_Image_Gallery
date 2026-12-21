@@ -8,7 +8,7 @@ const dialog = $("lightbox");
 const search = $("search");
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
-const lightRendering = Boolean(
+let lightRendering = Boolean(
   navigator.connection?.saveData ||
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4),
 );
@@ -21,6 +21,10 @@ const previewAsset = (id, width = 1280) =>
     ? `assets/cinematics/awakening-${width}.webp`
     : `assets/${id}-${width}.webp`;
 root.dataset.rendering = lightRendering ? "light" : "full";
+document.addEventListener("wildora:quality", (event) => {
+  lightRendering = event.detail.quality === "lite";
+  root.dataset.rendering = lightRendering ? "light" : "full";
+});
 const fieldGuide = {
   lion: {
     species: "Panthera leo",
@@ -110,7 +114,10 @@ function notify(message) {
   toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
 }
 function syncBodyLock() {
-  document.body.classList.toggle("modal-open", dialog.open || $("intro").open);
+  document.body.classList.toggle(
+    "modal-open",
+    Boolean(document.querySelector("dialog[open]")),
+  );
 }
 
 // Reveal once, rather than keeping an animation loop alive for every card.
@@ -354,7 +361,7 @@ $("theme").addEventListener("click", () =>
 const heroPhotos = [
   {
     id: "awakening",
-    title: "The Untamed Realm",
+    title: "Beyond the Untamed",
     habitat: "Original generated rainforest",
     animal: "Black panther artwork",
   },
@@ -849,9 +856,22 @@ function updateScroll() {
       );
     document.querySelector(".expedition-stage").dataset.environment =
       chapters[nearest].dataset.environment;
+    document.querySelector(".expedition").dataset.environment =
+      chapters[nearest].dataset.environment;
     $("chapter-current").textContent =
-      `${String(nearest + 1).padStart(2, "0")} — 04`;
+      `${String(nearest + 1).padStart(2, "0")} — 05`;
   }
+  const activeRect = chapters[nearest].getBoundingClientRect();
+  const chapterProgress = Math.max(
+    0,
+    Math.min(
+      1,
+      (innerHeight - activeRect.top) / (innerHeight + activeRect.height),
+    ),
+  );
+  document
+    .querySelector(".expedition-stage")
+    .style.setProperty("--chapter-progress", chapterProgress);
 }
 window.addEventListener(
   "scroll",
@@ -890,181 +910,7 @@ if ("IntersectionObserver" in window) {
     .forEach((section) => navigationObserver.observe(section));
 }
 
-// Session-based photographic opening. No remote or unlicensed animal model.
-const intro = $("intro");
-let introRun = 0;
-let introTimers = [];
-let introOpener = null;
-let soundContext = null;
-function sessionSeen() {
-  try {
-    return sessionStorage.getItem("wildora-x-intro-seen") === "yes";
-  } catch {
-    return false;
-  }
-}
-function rememberIntro() {
-  try {
-    sessionStorage.setItem("wildora-x-intro-seen", "yes");
-  } catch {
-    /* Playback remains skippable when session storage is blocked. */
-  }
-}
-function stopSound() {
-  if (soundContext) soundContext.close().catch(() => {});
-  soundContext = null;
-  $("intro-sound").textContent = "Sound off";
-  $("intro-sound").setAttribute("aria-pressed", "false");
-}
-async function toggleSound() {
-  if (soundContext) {
-    stopSound();
-    return;
-  }
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) {
-    $("intro-status").textContent = "Sound unavailable in this browser";
-    return;
-  }
-  try {
-    const context = new AudioContextClass();
-    soundContext = context;
-    const gain = context.createGain();
-    gain.gain.value = 0.018;
-    gain.connect(context.destination);
-    // An original low ambient chord, not a recording of wildlife.
-    [55, 82.41, 110].forEach((frequency) => {
-      const oscillator = context.createOscillator();
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-      oscillator.connect(gain);
-      oscillator.start();
-    });
-    await context.resume();
-    if (soundContext !== context) return;
-    $("intro-sound").textContent = "Sound on";
-    $("intro-sound").setAttribute("aria-pressed", "true");
-  } catch {
-    stopSound();
-  }
-}
-function scheduleIntro(callback, delay) {
-  introTimers.push(setTimeout(callback, delay));
-}
-function finishIntro(immediate = false) {
-  introRun += 1;
-  introTimers.forEach(clearTimeout);
-  introTimers = [];
-  rememberIntro();
-  stopSound();
-  intro.classList.add("leaving");
-  const close = () => {
-    if (intro.open) intro.close();
-    intro.className = "";
-    syncBodyLock();
-    if (introOpener?.isConnected) introOpener.focus({ preventScroll: true });
-    else $("home").querySelector(".cta").focus({ preventScroll: true });
-  };
-  if (immediate || motionPreference.matches) close();
-  else scheduleIntro(close, 850);
-}
-function loadIntroImage(path) {
-  return new Promise((resolve) => {
-    const image = new Image();
-    const timer = setTimeout(() => resolve(false), 7000);
-    image.onload = () => {
-      clearTimeout(timer);
-      resolve(true);
-    };
-    image.onerror = () => {
-      clearTimeout(timer);
-      resolve(false);
-    };
-    image.src = path;
-  });
-}
-async function playIntro(replay = false) {
-  if (intro.open || dialog.open) return;
-  introOpener = replay ? $("replay-intro") : null;
-  const run = ++introRun;
-  intro.className = "";
-  $("intro-title").innerHTML = "The wild<br /><em>is waiting.</em>";
-  $("intro-kicker").textContent = "EVERY ENCOUNTER STARTS WITH STILLNESS";
-  $("intro-note").textContent = "Original generated artwork / cinematic study";
-  $("intro-status").textContent = "Preparing the encounter…";
-  $("intro-loading").value = 0;
-  $("intro-percent").textContent = "0%";
-  intro.showModal();
-  syncBodyLock();
-  $("skip-intro").focus();
-  // A stalled asset must never trap visitors in the opening.
-  scheduleIntro(() => {
-    if (run === introRun) finishIntro();
-  }, 16000);
-  let loaded = 0;
-  const results = await Promise.all(
-    [
-      $("intro-image").currentSrc || "assets/cinematics/awakening-1280.webp",
-      "assets/textures/foreground.webp",
-    ].map(async (path) => {
-      const success = await loadIntroImage(path);
-      if (run === introRun) {
-        loaded += 1;
-        $("intro-loading").value = loaded * 50;
-        $("intro-percent").textContent = `${loaded * 50}%`;
-        $("intro-status").textContent =
-          `${loaded} / 2 artwork assets processed`;
-      }
-      return success;
-    }),
-  );
-  if (run !== introRun || !intro.open) return;
-  introTimers.forEach(clearTimeout);
-  introTimers = [];
-  if (!results.every(Boolean)) {
-    $("intro-status").textContent = "Opening the collection…";
-    finishIntro();
-    return;
-  }
-  $("intro-status").textContent = "02 / 02 ARTWORK ASSETS READY";
-  intro.classList.add("playing");
-  if (motionPreference.matches) {
-    $("intro-title").textContent = "WILDORA X";
-    $("intro-kicker").textContent = "WELCOME TO THE WILD";
-    scheduleIntro(() => finishIntro(true), 1400);
-    return;
-  }
-  const duration = innerWidth <= 600 || lightRendering ? 6500 : 9000;
-  scheduleIntro(() => {
-    $("intro-kicker").textContent = "LOOK CLOSER. FEEL MORE.";
-    animate(
-      document.querySelector(".intro-copy"),
-      [{ opacity: 0.3 }, { opacity: 1 }],
-      { duration: 1200 },
-    );
-  }, duration * 0.38);
-  scheduleIntro(() => {
-    intro.classList.add("reveal-wordmark");
-    $("intro-title").textContent = "WILDORA X";
-    $("intro-kicker").textContent = "THE UNTAMED, IN FOCUS";
-    $("intro-note").textContent = "Your expedition begins here.";
-  }, duration * 0.73);
-  scheduleIntro(() => finishIntro(), duration);
-}
-$("skip-intro").addEventListener("click", () => finishIntro());
-$("intro-sound").addEventListener("click", toggleSound);
-$("replay-intro").addEventListener("click", () => playIntro(true));
-intro.addEventListener("cancel", (event) => {
-  event.preventDefault();
-  finishIntro(true);
-});
-intro.addEventListener("close", syncBodyLock);
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    stopSound();
-    if (intro.open) finishIntro(true);
-  }
-});
+// The video opening is managed by scripts/cinematic.js.
 motionPreference.addEventListener("change", () => {
   document
     .querySelectorAll(".reveal")
@@ -1074,7 +920,6 @@ motionPreference.addEventListener("change", () => {
     button.style.setProperty("--tilt-x", "0deg");
     button.style.setProperty("--tilt-y", "0deg");
   });
-  if (intro.open) finishIntro(true);
 });
 
 renderGallery();
@@ -1084,7 +929,6 @@ document
   )
   .forEach((element) => reveal(element));
 updateScroll();
-if (!sessionSeen() && !location.hash) playIntro();
 
 // Optional realm modules use this boundary instead of reaching into UI state.
 window.Wildora = Object.freeze({

@@ -1,4 +1,4 @@
-﻿# Asset register — WILDORA X
+# Asset register — WILDORA X
 
 ## Original generated artwork
 
@@ -6,7 +6,7 @@ Generated with the built-in ChatGPT Image Generation tool during this project. T
 
 | Asset                                 | Local master                               | Runtime use                                                   |
 | ------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- |
-| Moonlit rainforest with black panther | `assets/cinematics/awakening-original.png` | Intro, homepage, rainforest realm; 640px/1280px WebP previews |
+| Moonlit rainforest with black panther | `assets/cinematics/awakening-original.png` | Homepage, rainforest realm and optional film poster; WebP previews |
 | Frozen environmental landscape        | `assets/environments/frozen-original.png`  | Frozen Kingdom; 640px/1280px WebP previews                    |
 | Transparent foreground vegetation     | `assets/textures/foreground-original.png`  | Layered homepage foreground; `foreground.webp`                |
 | Social preview                        | `assets/branding/social-preview.jpg`       | 1200 × 630 crop of original generated rainforest art          |
@@ -37,11 +37,11 @@ The original eight JPEG photographs and their existing responsive WebP previews 
 
 ## Animated panther / video limitation
 
-No video-generation tool is exposed in this execution environment. No rigged, run-and-leap-ready animal binary was supplied or obtained. The intro therefore uses the original generated still plate, atmospheric layers, typography and camera-like motion. It does **not** animate the panther's anatomy, make it run/leap, simulate paw impacts or claim a 3D animal silhouette wipe.
+No video-generation tool is exposed in this execution environment. No rigged run-and-leap animal binary or actual panther film is bundled. The real-video controller is implemented, but the default manifest is empty: visitors enter the homepage directly and no still photograph is presented as a running animal. See [CINEMATIC_BRIEF.md](CINEMATIC_BRIEF.md) for the exact requested film and activation steps.
 
 Research found a [CC Attribution listing by kenchoo](https://sketchfab.com/3d-models/black-panther-7fca11c89cca4362a525c891a8345112) describing a simple black-panther animation. The listing's downloadable binary and its run/leap clips could not be retrieved and verified in this execution environment; the page could not be opened by the browsing tool. It is not bundled, linked as a runtime dependency, or represented as an available asset. This is a candidate for a future licensed production asset, not a claim that all required animation clips exist.
 
-A replacement production cinematic should supply a locally redistributable GLB/GLTF with verified rig, textures and compatible idle/run/leap clips, or an original 8–10 second rendered MP4/WebM film with matching art direction. Preserve skip/replay/session, image-loading failure handling, muted default and reduced-motion paths. No placeholder model/video URL is shipped.
+A supplied production cinematic should provide a locally redistributable GLB/GLTF with verified rig, textures and compatible idle/run/leap clips, or an original 8–10 second rendered MP4/WebM film with matching art direction. Preserve skip/replay/session, image-loading failure handling, muted default and reduced-motion paths. No placeholder model/video URL is shipped.
 
 ## Procedural assets
 
@@ -50,3 +50,17 @@ Firefly-like points, snow, dust and ocean particles are generated with Canvas 2D
 ## Hosting notes
 
 All referenced runtime assets are local. Runtime previews are compressed; the largest generated masters are retained for editing and source provenance, not used as the preferred browser source. Local build/test caches and `node_modules` are ignored by Git. No paid assets or guessed download URLs are used.
+
+## Beyond the Untamed additions
+
+| Asset | Local master | Use |
+| --- | --- | --- |
+| Golden savanna | `assets/environments/savanna-original.png` | Worlds, expedition and Animal Portal; 640px/1280px WebP |
+| Mountain/cloud environment | `assets/environments/mountain-original.png` | Worlds, expedition and mountain Animal Portal; WebP |
+| Ocean/light-ray environment | `assets/environments/ocean-original.png` | Worlds, expedition and marine Animal Portal; WebP |
+| Running-pose reference | `assets/cinematics/run-reference.png` | Preproduction still in CINEMATIC_BRIEF.md; not video |
+| Leap-pose reference | `assets/cinematics/leap-reference.png` | Preproduction still in CINEMATIC_BRIEF.md; not video |
+
+These five assets were created with the built-in image-generation tool. The motion-reference stills used the existing rainforest/panther artwork as a visual reference. Exact prompts are in [ASSET_GENERATION.md](ASSET_GENERATION.md). Environment artwork contains no claimed capture location. The newly generated savanna, mountain and ocean plates contain no animals, so they do not introduce unsupported wildlife identifications.
+
+The synthetic WebM generated by the automated tests is a small encoded test pattern, not a panther movie. It stays under the ignored `.formatter-cache/test-artifacts/` directory and is excluded from Vercel. The development-only FFmpeg package does not generate animal motion or ship in the browser.

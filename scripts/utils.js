@@ -16,6 +16,7 @@ export function safeWrite(key, value) {
   }
 }
 export const reducedMotion = () =>
-  matchMedia("(prefers-reduced-motion: reduce)").matches;
+  matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  document.documentElement.dataset.motion === "paused";
 export const lowQuality = () =>
   document.documentElement.dataset.rendering === "light";

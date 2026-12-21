@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="WILDORA X — The Untamed Realm. Explore five atmospheric worlds, a real photographic Field Lens and a sourced wildlife guide."
+      content="WILDORA X — Beyond the Untamed. Explore five atmospheric worlds, a real photographic Field Lens and a sourced wildlife guide."
     />
     <meta name="theme-color" content="#050806" />
-    <title>WILDORA X — The Untamed Realm</title>
+    <title>WILDORA X — Beyond the Untamed</title>
     <link
       rel="preload"
       as="image"
@@ -17,12 +17,13 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="realm.css" />
+    <link rel="stylesheet" href="beyond.css" />
     <link
       rel="icon"
       type="image/svg+xml"
       href="assets/branding/panther-mark.svg"
     />
-    <meta property="og:title" content="WILDORA X — The Untamed Realm" />
+    <meta property="og:title" content="WILDORA X — Beyond the Untamed" />
     <meta
       property="og:description"
       content="Enter five atmospheric worlds. Observe, discover and explore the wild."
@@ -45,6 +46,15 @@
         <a href="#about">Our story</a>
       </nav>
       <div class="header-actions">
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-haspopup="dialog"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          Menu <span aria-hidden="true">☰</span>
+        </button>
         <button
           id="theme"
           class="icon-btn"
@@ -76,12 +86,15 @@
         />
         <div class="hero-content">
           <p class="eyebrow">A FIELD GUIDE TO WONDER</p>
-          <h1>THE WORLD<br />IS STILL<br /><em>WILD.</em></h1>
+          <h1>NATURE<br />HAS NO<br /><em>MASTER.</em></h1>
           <p class="hero-description">
-            Some things cannot be tamed.<br />Only witnessed.
+            Beyond civilization.<br />Beyond boundaries.<br />Beyond the
+            untamed.
           </p>
-          <a class="cta magnetic" href="#gallery"
+          <a class="cta magnetic" href="#expedition"
             >Begin Expedition <span aria-hidden="true">↗</span></a
+          ><a class="hero-secondary text-link" href="#gallery"
+            >Explore Collection <span>↗</span></a
           >
         </div>
         <div class="hero-side" aria-hidden="true">
@@ -203,7 +216,8 @@
           ><button data-mode="immersive" aria-pressed="false">Immersive</button
           ><button data-mode="expedition" aria-pressed="false">
             Expedition</button
-          ><button data-mode="vision" aria-pressed="false">Wild Vision</button
+          ><button data-mode="contact" aria-pressed="false">
+            Contact Sheet</button
           ><button data-mode="spatial" aria-pressed="false">Spatial</button>
         </div>
         <div class="discovery-controls">
@@ -232,7 +246,7 @@
             class="lens-toggle"
             aria-pressed="false"
           >
-            ◎ Field Lens
+            ◎ Wild Lens
           </button>
         </div>
         <div id="lens-controls" class="lens-controls" hidden>
@@ -322,131 +336,128 @@
         <div class="expedition-heading section-wrap">
           <p class="eyebrow">02 / A JOURNEY WITHOUT BORDERS</p>
           <h2 id="expedition-heading">Follow your <em>instinct.</em></h2>
-          <p>Four landscapes. One extraordinary planet.</p>
+          <p>Rainforest. Savanna. Mountains. Arctic. Ocean.</p>
         </div>
         <div class="expedition-layout">
           <div class="expedition-stage" aria-hidden="true">
-            <picture
-              ><source
-                type="image/webp"
-                srcset="
-                  assets/elephant-640.webp   640w,
-                  assets/elephant-1280.webp 1280w
-                "
-                sizes="(max-width: 600px) 100vw, 60vw" />
-              <img
-                class="chapter-image active"
-                src="assets/elephant.jpg"
-                alt=""
-                loading="lazy"
-            /></picture>
-            <picture
-              ><source
-                type="image/webp"
-                srcset="
-                  assets/toucan-640.webp   640w,
-                  assets/toucan-1280.webp 1280w
-                "
-                sizes="(max-width: 600px) 100vw, 60vw" />
-              <img
-                class="chapter-image"
-                src="assets/toucan.jpg"
-                alt=""
-                loading="lazy"
-            /></picture>
-            <picture
-              ><source
-                type="image/webp"
-                srcset="
-                  assets/eagle-640.webp   640w,
-                  assets/eagle-1280.webp 1280w
-                "
-                sizes="(max-width: 600px) 100vw, 60vw" />
-              <img
-                class="chapter-image"
-                src="assets/eagle.jpg"
-                alt=""
-                loading="lazy"
-            /></picture>
-            <picture
-              ><source
-                type="image/webp"
-                srcset="
-                  assets/turtle-640.webp   640w,
-                  assets/turtle-1280.webp 1280w
-                "
-                sizes="(max-width: 600px) 100vw, 60vw" />
-              <img
-                class="chapter-image"
-                src="assets/turtle.jpg"
-                alt=""
-                loading="lazy"
-            /></picture>
+            <img
+              class="chapter-image active"
+              src="assets/cinematics/awakening-1280.webp"
+              alt=""
+              loading="lazy"
+            />
+            <img
+              class="chapter-image"
+              src="assets/environments/savanna-1280.webp"
+              alt=""
+              loading="lazy"
+            />
+            <img
+              class="chapter-image"
+              src="assets/environments/mountain-1280.webp"
+              alt=""
+              loading="lazy"
+            />
+            <img
+              class="chapter-image"
+              src="assets/environments/frozen-1280.webp"
+              alt=""
+              loading="lazy"
+            />
+            <img
+              class="chapter-image"
+              src="assets/environments/ocean-1280.webp"
+              alt=""
+              loading="lazy"
+            />
             <div class="chapter-atmosphere"></div>
             <div class="chapter-coordinate">
-              WILDORA / FIELD JOURNAL <span id="chapter-current">01 — 04</span>
+              GENERATED ENVIRONMENT / WILDORA X
+              <span id="chapter-current">01 — 05</span>
             </div>
           </div>
           <div class="chapters">
             <article
               class="chapter"
-              data-photo="elephant"
-              data-environment="savanna"
-            >
-              <p class="eyebrow">CHAPTER 01 / GRASSLAND</p>
-              <h3>The African<br /><em>kingdom.</em></h3>
-              <p>
-                Across open grasslands, a herd moves as one. A quiet portrait of
-                companionship on an extraordinary scale.
-              </p>
-              <button class="text-link chapter-open" data-id="elephant">
-                Meet the gentle giants <span>↗</span></button
-              ><small>PHOTOGRAPHY / BRIAN KUNGU</small>
-            </article>
-            <article
-              class="chapter"
               data-photo="toucan"
               data-environment="forest"
             >
-              <p class="eyebrow">CHAPTER 02 / RAINFOREST</p>
-              <h3>Secrets of<br /><em>the canopy.</em></h3>
+              <p class="eyebrow">CHAPTER 01 / SHADOWS OF THE RAINFOREST</p>
+              <h3>Follow<br /><em>the green.</em></h3>
               <p>
-                Among rain-dampened branches, colour breaks through the green.
-                Pause long enough and the forest reveals itself.
+                Begin beneath an imagined moonlit canopy, then look closer at a
+                real rainforest encounter from the collection.
               </p>
               <button class="text-link chapter-open" data-id="toucan">
-                Look into the rainforest <span>↗</span></button
-              ><small>PHOTOGRAPHY / ZDENĚK MACHÁČEK</small>
+                Observe the toucan <span>↗</span></button
+              ><small
+                >ENVIRONMENT / GENERATED ART · PHOTOGRAPH / ZDENĚK
+                MACHÁČEK</small
+              >
+            </article>
+            <article
+              class="chapter"
+              data-photo="elephant"
+              data-environment="savanna"
+            >
+              <p class="eyebrow">CHAPTER 02 / KINGDOM OF THE SAVANNA</p>
+              <h3>Under<br /><em>an open sky.</em></h3>
+              <p>
+                The canopy opens into an imagined golden horizon. Meet the
+                elephant herd through Brian Kungu’s original photograph.
+              </p>
+              <button class="text-link chapter-open" data-id="elephant">
+                Meet the gentle giants <span>↗</span></button
+              ><small
+                >ENVIRONMENT / GENERATED ART · PHOTOGRAPH / BRIAN KUNGU</small
+              >
             </article>
             <article
               class="chapter"
               data-photo="eagle"
               data-environment="mountain"
             >
-              <p class="eyebrow">CHAPTER 03 / MOUNTAINS</p>
-              <h3>Above<br /><em>the clouds.</em></h3>
+              <p class="eyebrow">CHAPTER 03 / ABOVE THE CLOUDS</p>
+              <h3>A higher<br /><em>perspective.</em></h3>
               <p>
-                A bird of prey rides the air above snow-covered ridges. Up here,
-                freedom needs no explanation.
+                Let the atmosphere cool as the ridgelines rise. A photographed
+                bird of prey offers a different view of freedom.
               </p>
               <button class="text-link chapter-open" data-id="eagle">
-                Take the higher view <span>↗</span></button
-              ><small>PHOTOGRAPHY / BERNARD LAMMERDING</small>
+                Explore the mountain frame <span>↗</span></button
+              ><small
+                >ENVIRONMENT / GENERATED ART · PHOTOGRAPH / BERNARD
+                LAMMERDING</small
+              >
+            </article>
+            <article class="chapter" data-environment="frozen">
+              <p class="eyebrow">CHAPTER 04 / THE FROZEN FRONTIER</p>
+              <h3>The shape<br /><em>of silence.</em></h3>
+              <p>
+                A generated polar landscape, drifting snow and a quieter pace.
+                No polar wildlife is claimed: this realm is an environmental
+                study.
+              </p>
+              <a class="text-link" href="#worlds" data-open-frozen
+                >Explore the frozen landscape <span>↗</span></a
+              ><small>ORIGINAL GENERATED LANDSCAPE / NO CLAIMED LOCATION</small>
             </article>
             <article
               class="chapter"
               data-photo="turtle"
               data-environment="ocean"
             >
-              <p class="eyebrow">CHAPTER 04 / OCEAN</p>
-              <h3>Beneath<br /><em>the blue.</em></h3>
+              <p class="eyebrow">CHAPTER 05 / THE SILENT ABYSS</p>
+              <h3>Beyond<br /><em>the surface.</em></h3>
               <p>
-                Leave the noise above the surface. Follow a sea turtle into a
-                world that moves to a different rhythm.
+                The light softens into blue. Explore the collection’s sea-turtle
+                photograph; the animal is not presented as a deep-sea species.
               </p>
               <button class="text-link chapter-open" data-id="turtle">
                 Drift a little deeper <span>↗</span></button
-              ><small>PHOTOGRAPHY / JIAWEI TANG</small>
+              ><small
+                >ENVIRONMENT / GENERATED ART · PHOTOGRAPH / JIAWEI TANG</small
+              >
             </article>
           </div>
         </div>
@@ -486,7 +497,8 @@
             <dl id="species-facts"></dl>
             <p id="species-caveat"></p>
             <div id="species-sources"></div>
-            <button id="guide-photo" class="text-link">
+            <button id="guide-portal" class="cta">Enter Animal Portal ↗</button
+            ><button id="guide-photo" class="text-link">
               Explore this photograph <span>↗</span>
             </button>
           </div>
@@ -521,7 +533,9 @@
           </p>
           <a href="PHOTO_CREDITS.md" class="text-link"
             >Meet the photographers <span>↗</span></a
-          ><button id="replay-intro" class="text-link">
+          >
+          <p id="film-availability" class="film-availability" role="status"></p>
+          <button hidden id="replay-intro" class="text-link">
             Replay the opening <span>↻</span>
           </button>
         </div>
@@ -539,6 +553,15 @@
           <span class="lightbox-count" id="lightbox-count"></span
           ><span class="viewer-label">THE OBSERVATION ROOM</span>
           <div class="viewer-actions">
+            <button
+              id="animal-portal-toggle"
+              class="icon-btn"
+              aria-label="Enable Animal Portal"
+              aria-pressed="false"
+              title="Animal Portal"
+            >
+              ◈
+            </button>
             <button
               id="viewer-vision"
               class="icon-btn"
@@ -614,6 +637,16 @@
             ♡
           </button>
         </div>
+        <aside
+          id="animal-portal-panel"
+          class="animal-portal-panel"
+          hidden
+          aria-label="Animal habitat and field notes"
+        >
+          <p class="eyebrow" id="portal-habitat"></p>
+          <dl id="portal-facts"></dl>
+          <div id="portal-sources"></div>
+        </aside>
         <div id="thumbnails" aria-label="Photograph thumbnails"></div>
         <div
           id="related-photos"
@@ -626,46 +659,87 @@
         >
       </div>
     </dialog>
-    <dialog id="intro" aria-labelledby="intro-title">
-      <div class="intro-scene" aria-hidden="true">
-        <picture
-          ><source
-            type="image/webp"
-            srcset="
-              assets/cinematics/awakening-640.webp   640w,
-              assets/cinematics/awakening-1280.webp 1280w
-            "
-            sizes="(max-width: 600px) 1400px, 100vw" />
-          <img
-            id="intro-image"
-            src="assets/cinematics/awakening-original.png"
-            alt=""
-        /></picture>
-        <div class="intro-fog"></div>
-        <div class="intro-grain"></div>
-        <div class="intro-cuts"><i></i><i></i><i></i></div>
-      </div>
+    <dialog id="intro" class="video-intro" aria-labelledby="intro-title">
+      <video
+        id="intro-video"
+        muted
+        playsinline
+        autoplay
+        preload="metadata"
+        aria-label="The Panther Awakening opening film"
+      ></video>
       <div class="intro-top">
-        <span>WILDORA X / THE AWAKENING</span>
+        <span>WILDORA X / THE PANTHER AWAKENING</span>
         <div>
-          <button id="intro-sound" aria-pressed="false">Sound off</button
+          <button id="intro-pause" aria-label="Pause opening film">Pause</button
+          ><button id="intro-sound" aria-pressed="false">Sound off</button
+          ><label class="intro-volume-label"
+            >Volume
+            <input
+              id="intro-volume"
+              type="range"
+              min="0"
+              max="100"
+              value="30" /></label
           ><button id="skip-intro">Skip intro ↗</button>
         </div>
       </div>
-      <div class="intro-copy">
-        <p id="intro-kicker">EVERY ENCOUNTER STARTS WITH STILLNESS</p>
-        <h2 id="intro-title">The wild<br /><em>is waiting.</em></h2>
-        <p id="intro-note">Original generated artwork / cinematic study</p>
+      <div class="intro-film-logo" aria-hidden="true">
+        <div class="intro-cuts"><i></i><i></i><i></i></div>
+        <h2 id="intro-title">WILDORA X</h2>
+        <p>BEYOND THE UNTAMED</p>
       </div>
       <div class="intro-bottom">
-        <span id="intro-status" role="status">Preparing the encounter…</span
+        <span id="intro-status" role="status">Preparing the film…</span
         ><progress
           id="intro-loading"
           max="100"
           value="0"
-          aria-label="Intro assets loaded"
+          aria-label="Film buffered"
         ></progress
-        ><span id="intro-percent">0%</span>
+        ><span id="intro-percent">0% buffered</span>
+      </div>
+      <progress
+        id="intro-playback"
+        max="9"
+        value="0"
+        aria-label="Film playback progress"
+      ></progress>
+    </dialog>
+    <dialog id="site-menu" aria-labelledby="menu-title">
+      <div class="menu-top">
+        <span class="brand">WILDORA<sup>X</sup><span>.</span></span
+        ><button id="menu-close" class="icon-btn" aria-label="Close navigation">
+          ×
+        </button>
+      </div>
+      <div class="menu-layout">
+        <div>
+          <p class="eyebrow" id="menu-title">YOUR WAY INTO THE WILD</p>
+          <nav aria-label="Explore Wildora">
+            <a href="#home">01 <span>Home</span></a
+            ><a href="#expedition">02 <span>Expedition</span></a
+            ><a href="#gallery">03 <span>Wildlife</span></a
+            ><a href="#worlds">04 <span>Habitats</span></a
+            ><a href="#field-guide">05 <span>Field Journal</span></a
+            ><a href="#gallery" data-menu-collection="saved"
+              >06 <span>Collections</span></a
+            ><a href="#about">07 <span>About</span></a>
+          </nav>
+        </div>
+        <div class="menu-aside">
+          <p>Do not just look.<br /><em>Look closer.</em></p>
+          <label for="quality-select">Visual quality</label
+          ><select id="quality-select">
+            <option value="auto">Automatic</option>
+            <option value="ultra">Ultra</option>
+            <option value="balanced">Balanced</option>
+            <option value="lite">Lite</option></select
+          ><small id="quality-status">Adaptive effects</small
+          ><button id="motion-toggle" aria-pressed="false">
+            Pause ambient motion</button
+          ><a href="PHOTO_CREDITS.md">Photograph credits ↗</a>
+        </div>
       </div>
     </dialog>
     <aside class="sound-console" aria-label="Environmental audio controls">

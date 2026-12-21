@@ -1,14 +1,15 @@
-﻿{
+{
   "name": "wildora-x",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "An immersive wildlife exhibition with original generated environments, a real photographic field lens and sourced natural-history records.",
   "scripts": {
-    "check": "node --check script.js && node --check photos.js && node --check scripts/realm.js && node --check scripts/discovery.js && node --check scripts/environment.js && node --check scripts/field-lens.js && node --check scripts/utils.js && node --check data/field-guide.js",
+    "check": "node --check script.js && node --check photos.js && node --check scripts/realm.js && node --check scripts/discovery.js && node --check scripts/environment.js && node --check scripts/field-lens.js && node --check scripts/utils.js && node --check data/field-guide.js && node --check scripts/navigation.js && node --check scripts/cinematic.js && node --check scripts/animal-portal.js && node --check tests/browser.cjs",
     "test": "node tests/browser.cjs"
   },
   "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
     "playwright": "1.58.2"
   }
 }

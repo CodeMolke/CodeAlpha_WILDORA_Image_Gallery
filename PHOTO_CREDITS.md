@@ -4,7 +4,7 @@ Photographs sourced from Unsplash. See https://unsplash.com/license for its imag
 
 The `*-640.webp` and `*-1280.webp` files are resized, compressed derivatives of the corresponding original JPEGs below. They carry the same photographer attribution. Original JPEGs remain available in the viewer and downloads.
 
-The WILDORA X opening and default homepage use original generated rainforest/panther artwork; see [ASSETS.md](ASSETS.md) for provenance and exact prompts. The original wildlife photographs remain in the gallery, hero navigation and expedition. No animated black-panther model or video is bundled. Optional ambient sound is synthesized locally; no third-party recording is used.
+The homepage and environmental realms use labelled original generated artwork; see [ASSETS.md](ASSETS.md). The original wildlife photographs remain in the gallery, hero navigation, Field Journal and Animal Portal. The actual running-panther opening film is not bundled; its manifest is empty and no still image is presented as animal motion. See [CINEMATIC_BRIEF.md](CINEMATIC_BRIEF.md). Optional ambience is synthesized locally; no third-party recording is used.
 
 | Image        | Photographer       | Source                                                                                                 |
 | ------------ | ------------------ | ------------------------------------------------------------------------------------------------------ |

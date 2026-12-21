@@ -1,6 +1,9 @@
 ﻿import { mountDiscovery } from "./discovery.js";
 import { mountFieldLens } from "./field-lens.js";
 import { mountEnvironments, mountSound } from "./environment.js";
+import { mountNavigation } from "./navigation.js";
+import { mountCinematic } from "./cinematic.js";
+import { mountAnimalPortal } from "./animal-portal.js";
 
 function mountRealm() {
   if (!window.Wildora) return;
@@ -8,8 +11,11 @@ function mountRealm() {
   const { signal } = controller;
   const discovery = mountDiscovery(window.Wildora, signal);
   mountFieldLens(window.Wildora, signal);
+  mountNavigation(signal);
   mountEnvironments(discovery, signal);
   mountSound(signal);
+  mountAnimalPortal(window.Wildora, signal);
+  mountCinematic(signal);
   window.addEventListener(
     "pagehide",
     (event) => {

@@ -15,6 +15,9 @@ const mime = {
   ".jpg": "image/jpeg",
   ".png": "image/png",
   ".md": "text/plain",
+  ".webm": "video/webm",
+  ".mp4": "video/mp4",
+  ".json": "application/json",
 };
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, "http://localhost");
@@ -67,46 +70,15 @@ let browser;
   await page.waitForFunction(
     () => document.documentElement.dataset.realmReady === "true",
   );
-  await check(
-    "Original generated opening loads, starts muted, and finishes",
-    async () => {
-      await page.locator("#intro.playing").waitFor();
-      assert.equal(
-        await page.locator("#intro-loading").getAttribute("value"),
-        "100",
-      );
-      assert.equal(
-        await page.locator("#intro-sound").getAttribute("aria-pressed"),
-        "false",
-      );
-      assert.match(
-        await page
-          .locator("#intro-image")
-          .evaluate((image) => image.currentSrc),
-        /cinematics\/awakening/,
-      );
-      await page.waitForTimeout(1900);
-      await screenshot(page, "intro-desktop");
-      await page.waitForFunction(() => !document.querySelector("#intro").open, {
-        timeout: 13000,
-      });
-      assert.equal(
-        await page.evaluate(() =>
-          sessionStorage.getItem("wildora-x-intro-seen"),
-        ),
-        "yes",
-      );
-      await page.reload();
-      await page.waitForFunction(
-        () => document.documentElement.dataset.realmReady === "true",
-      );
-      assert.equal(
-        await page.locator("#intro").evaluate((element) => element.open),
-        false,
-      );
-      await screenshot(page, "hero-desktop");
-    },
-  );
+  await check('Missing panther video skips directly to the complete homepage', async () => {
+    await page.waitForFunction(() => document.documentElement.dataset.film === 'unavailable');
+    assert.equal(await page.locator('#intro').evaluate(element => element.open), false);
+    assert.equal(await page.locator('#replay-intro').isVisible(), false);
+    assert.equal(await page.locator('#intro-video').getAttribute('src'), null);
+    assert.match(await page.locator('#film-availability').textContent(), /unavailable/);
+    assert.match(await page.locator('.hero h1').textContent(), /NATURE/);
+    await page.waitForTimeout(1200); await screenshot(page, 'hero-desktop');
+  });
   await check(
     "Five worlds load; frozen realm is honest about missing animal photos",
     async () => {
@@ -245,7 +217,7 @@ let browser;
           ),
         "100px",
       );
-      await page.locator('button[data-mode="vision"]').click();
+      await page.locator("#wild-vision").click();
       assert.equal(
         await page.locator("#wild-vision").getAttribute("aria-pressed"),
         "true",
@@ -388,53 +360,47 @@ let browser;
       );
     },
   );
-  await check(
-    "Replay, skip, keyboard close, theme and expedition still work",
-    async () => {
-      await page.locator("#replay-intro").click();
-      await page.locator("#intro.playing").waitFor();
-      await page.locator("#intro-sound").click();
-      assert.equal(
-        await page.locator("#intro-sound").getAttribute("aria-pressed"),
-        "true",
-      );
-      await page.locator("#skip-intro").click();
-      await page.waitForFunction(() => !document.querySelector("#intro").open);
-      assert.equal(
-        await page.evaluate(() => document.activeElement.id),
-        "replay-intro",
-      );
-      await page.locator("#theme").click();
-      await page.reload();
-      await page.waitForFunction(
-        () => document.documentElement.dataset.realmReady === "true",
-      );
-      assert.equal(
-        await page.locator("html").getAttribute("data-theme"),
-        "light",
-      );
-      await page.locator("#theme").click();
-      await page.locator('button[data-mode="expedition"]').click();
-      await page.locator(".chapter").last().scrollIntoViewIfNeeded();
-      await page.waitForTimeout(300);
-      assert.match(await page.locator("#chapter-current").textContent(), /04/);
-      await page.locator(".chapter-open").last().click();
-      assert.equal(
-        await page.locator("#lightbox-title").textContent(),
-        "Beneath the Blue",
-      );
-      await page.keyboard.press("Escape");
-      await page.waitForFunction(
-        () => !document.querySelector("#lightbox").open,
-      );
-    },
-  );
+  await check('Fullscreen menu, quality, pause controls, theme and five-chapter expedition', async () => {
+    await page.locator('#menu-toggle').click();
+    assert.equal(await page.locator('#site-menu').evaluate(element => element.open), true);
+    assert.equal(await page.locator('#site-menu nav a').count(), 7);
+    await page.locator('#quality-select').selectOption('ultra');
+    assert.equal(await page.locator('html').getAttribute('data-quality'), 'ultra');
+    await page.locator('#quality-select').selectOption('lite');
+    assert.equal(await page.locator('html').getAttribute('data-quality'), 'lite');
+    await page.locator('#motion-toggle').click();
+    assert.equal(await page.locator('html').getAttribute('data-motion'), 'paused');
+    await page.locator('#motion-toggle').click();
+    await page.locator('#quality-select').selectOption('balanced');
+    await page.waitForTimeout(700); await screenshot(page, 'menu-desktop');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'menu-toggle');
+    await page.locator('#menu-toggle').click();
+    await page.locator('[data-menu-collection]').click();
+    assert.equal(await page.locator('#collection-filter').inputValue(), 'saved');
+    assert.equal(await page.locator('.photo-card').count(), 1);
+    await page.locator('#clear').click();
+    await page.locator('#theme').click(); await page.reload();
+    await page.waitForFunction(() => document.documentElement.dataset.realmReady === 'true');
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    assert.equal(await page.locator('html').getAttribute('data-quality'), 'balanced');
+    await page.locator('#theme').click();
+    await page.locator('button[data-mode="expedition"]').click();
+    assert.equal(await page.locator('.chapter').count(), 5);
+    for (let index = 0; index < 5; index++) {
+      await page.locator('.chapter').nth(index).scrollIntoViewIfNeeded(); await page.waitForTimeout(200);
+      assert.match(await page.locator('#chapter-current').textContent(), new RegExp('0' + (index + 1)));
+    }
+    await page.locator('.chapter-open').last().click();
+    assert.equal(await page.locator('#lightbox-title').textContent(), 'Beneath the Blue');
+    await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('#lightbox').open);
+  });
   await check(
     "Responsive widths and every gallery mode avoid page overflow",
     async () => {
       for (const width of [1920, 1440, 1024, 768, 600, 390, 320]) {
         await page.setViewportSize({ width, height: 900 });
-        for (const mode of ["editorial", "immersive", "spatial"]) {
+        for (const mode of ["editorial", "immersive", "spatial", "contact"]) {
           await page.locator(`button[data-mode="${mode}"]`).click();
           assert.equal(
             await page.evaluate(
@@ -648,6 +614,64 @@ let browser;
       await noJsContext.close();
     },
   );
+﻿  await check('Animal Portal expands the selected animal with sourced habitat notes', async () => {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.locator('[data-species="tiger"]').click();
+    await page.locator('#guide-portal').click();
+    assert.equal(await page.locator('#lightbox').evaluate(element => element.classList.contains('animal-portal')), true);
+    assert.equal(await page.locator('#lightbox-title').textContent(), 'Forest Royalty');
+    assert.match(await page.locator('#portal-facts').textContent(), /Asia/);
+    assert.match(await page.locator('#portal-sources').textContent(), /WWF/);
+    await page.waitForTimeout(800); await screenshot(page, 'animal-portal-desktop');
+    await page.locator('#animal-portal-toggle').click();
+    assert.equal(await page.locator('#animal-portal-panel').isVisible(), false);
+    await page.locator('#close-lightbox').click(); await page.waitForFunction(() => !document.querySelector('#lightbox').open);
+  });
+  await check('Configured real video supports muted playback, pause, volume, ending, replay and sessions', async () => {
+    const fixturePath = path.join(output, 'video-fixture.webm');
+    require('node:child_process').execFileSync(require('@ffmpeg-installer/ffmpeg').path, ['-y', '-f', 'lavfi', '-i', 'testsrc=size=320x180:rate=20', '-t', '3.5', '-c:v', 'libvpx', '-b:v', '100k', '-an', fixturePath], { stdio: 'pipe' });
+    assert.ok(fs.statSync(fixturePath).size > 1000, 'Video fixture must contain encoded frames');
+    const fixture = { title: 'Playback test fixture', version: 'fixture-1', poster: 'assets/cinematics/awakening-1280.webp', desktop: [{ src: '.formatter-cache/test-artifacts/video-fixture.webm', type: 'video/webm' }], mobile: [], logoAt: 2.5 };
+    const movieContext = await browser.newContext();
+    await movieContext.route('**/data/cinematic.json', route => route.fulfill({ json: fixture }));
+    const movie = await movieContext.newPage(); movie.on('pageerror', error => errors.push(error.message));
+    await movie.goto(base);
+    await movie.waitForFunction(() => document.querySelector('#intro-video').currentTime > 0 && !document.querySelector('#intro-video').paused);
+    assert.equal(await movie.locator('#intro-video').evaluate(video => video.muted && video.playsInline), true);
+    await movie.locator('#intro-pause').click(); assert.equal(await movie.locator('#intro-video').evaluate(video => video.paused), true);
+    await movie.locator('#intro-volume').focus(); await movie.keyboard.press('Home');
+    assert.equal(await movie.locator('#intro-video').evaluate(video => video.volume), 0);
+    await movie.locator('#intro-sound').click(); assert.equal(await movie.locator('#intro-video').evaluate(video => video.muted), false);
+    await movie.locator('#intro-pause').click();
+    await movie.waitForFunction(() => !document.querySelector('#intro').open, { timeout: 10000 });
+    assert.equal(await movie.evaluate(() => sessionStorage.getItem('wildora-film-fixture-1')), 'yes');
+    await movie.locator('#replay-intro').click();
+    assert.equal(await movie.locator('#intro-video').evaluate(video => video.muted), true);
+    await movie.locator('#skip-intro').click(); await movie.waitForFunction(() => !document.querySelector('#intro').open);
+    assert.equal(await movie.evaluate(() => document.activeElement.id), 'replay-intro');
+    await movie.reload(); await movie.waitForFunction(() => document.documentElement.dataset.film === 'available');
+    assert.equal(await movie.locator('#intro').evaluate(element => element.open), false);
+    await movieContext.close();
+
+    const reducedContext = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, isMobile: true });
+    await reducedContext.route('**/data/cinematic.json', route => route.fulfill({ json: { ...fixture, desktop: [], mobile: fixture.desktop } }));
+    const reduced = await reducedContext.newPage(); reduced.on('pageerror', error => errors.push(error.message)); await reduced.goto(base);
+    await reduced.waitForFunction(() => document.documentElement.dataset.film === 'available');
+    assert.equal(await reduced.locator('#intro').evaluate(element => element.open), false);
+    await reduced.locator('#replay-intro').click();
+    assert.equal(await reduced.locator('#intro-video').evaluate(video => video.paused), true);
+    await reduced.locator('#intro-pause').click(); await reduced.waitForFunction(() => document.querySelector('#intro-video').currentTime > 0);
+    await reduced.locator('#skip-intro').click(); await reducedContext.close();
+
+    const brokenContext = await browser.newContext();
+    await brokenContext.route('**/data/cinematic.json', route => route.fulfill({ json: { ...fixture, version: 'bad-fixture', desktop: [{ src: '.formatter-cache/missing-film.webm', type: 'video/webm' }] } }));
+    const broken = await brokenContext.newPage(); broken.on('pageerror', error => errors.push(error.message)); await broken.goto(base);
+    await broken.waitForFunction(() => document.documentElement.dataset.film === 'available');
+    await broken.waitForFunction(() => !document.querySelector('#intro').open);
+    assert.match(await broken.locator('#film-availability').textContent(), /unavailable|could not play/);
+    assert.equal(await broken.locator('.photo-card').count(), 8); await brokenContext.close();
+  });
+
   assert.deepEqual(errors, []);
   fs.writeFileSync(
     path.join(output, "results.json"),

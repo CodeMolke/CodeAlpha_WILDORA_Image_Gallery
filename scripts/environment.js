@@ -5,9 +5,9 @@ const worlds = {
     title: "Under an<br /><em>open sky.</em>",
     label: "01 / THE SAVANNA",
     description: "Warm light, open grasslands and the quiet company of giants.",
-    image: "assets/elephant-1280.webp",
-    alt: "African elephants crossing green grassland",
-    credit: "PHOTOGRAPHY / BRIAN KUNGU",
+    image: "assets/environments/savanna-1280.webp",
+    alt: "Generated golden savanna environment with a distant acacia tree",
+    credit: "ORIGINAL GENERATED ENVIRONMENT / NO CLAIMED LOCATION",
     habitat: "Grassland",
   },
   rainforest: {
@@ -35,9 +35,9 @@ const worlds = {
     label: "04 / THE SKY REALM",
     description:
       "Above the ridgelines, the world opens into a different dimension.",
-    image: "assets/eagle-1280.webp",
-    alt: "Bird of prey flying above snowy mountain ridges",
-    credit: "PHOTOGRAPHY / BERNARD LAMMERDING",
+    image: "assets/environments/mountain-1280.webp",
+    alt: "Generated snow-covered mountain peaks above layered clouds",
+    credit: "ORIGINAL GENERATED ENVIRONMENT / NO CLAIMED LOCATION",
     habitat: "Mountain",
   },
   abyss: {
@@ -45,9 +45,9 @@ const worlds = {
     label: "05 / THE ABYSS",
     description:
       "An ocean-inspired realm. The featured sea turtle is not presented as a deep-sea species.",
-    image: "assets/turtle-1280.webp",
-    alt: "Sea turtle swimming in blue water",
-    credit: "PHOTOGRAPHY / JIAWEI TANG",
+    image: "assets/environments/ocean-1280.webp",
+    alt: "Generated underwater environment with blue light shafts and distant rocks",
+    credit: "ORIGINAL GENERATED ENVIRONMENT / NO CLAIMED LOCATION",
     habitat: "Ocean",
   },
 };
@@ -119,7 +119,8 @@ export function mountEnvironments(discovery, signal) {
   const targets = [
     document.getElementById("home"),
     windowElement,
-    document.querySelector(".intro-scene"),
+    document.querySelector(".expedition-stage"),
+    document.getElementById("lightbox"),
   ];
   const cleanups = targets.map((target) => {
     const canvas = document.createElement("canvas");
@@ -141,11 +142,15 @@ export function mountEnvironments(discovery, signal) {
       lastTime = 0;
     let visible = false;
     let particles = [];
-    const count = lowQuality() ? 10 : innerWidth < 700 ? 18 : 42;
     const resize = () => {
       width = target.clientWidth;
       height = target.clientHeight;
-      const ratio = Math.min(devicePixelRatio || 1, lowQuality() ? 1 : 1.5);
+      const ultra = document.documentElement.dataset.quality === "ultra";
+      const count = lowQuality() ? 10 : ultra ? 72 : 36;
+      const ratio = Math.min(
+        devicePixelRatio || 1,
+        lowQuality() ? 1 : ultra ? 1.75 : 1.25,
+      );
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -164,7 +169,17 @@ export function mountEnvironments(discovery, signal) {
       const delta = Math.min((time - lastTime) / 1000 || 0.016, 0.05);
       lastTime = time;
       context.clearRect(0, 0, width, height);
-      const environment = target === windowElement ? world : "rainforest";
+      const aliases = {
+        forest: "rainforest",
+        mountain: "sky",
+        ocean: "abyss",
+        woodland: "rainforest",
+      };
+      const contextual = target.dataset.environment || target.dataset.habitat;
+      const environment =
+        target === windowElement
+          ? world
+          : aliases[contextual] || contextual || "rainforest";
       particles.forEach((particle) => {
         const snow = environment === "frozen";
         particle.y +=
@@ -211,6 +226,16 @@ export function mountEnvironments(discovery, signal) {
     });
     resizeObserver.observe(target);
     listen(document, "visibilitychange", wake, signal);
+    listen(document, "wildora:motion", wake, signal);
+    listen(
+      document,
+      "wildora:quality",
+      () => {
+        resize();
+        wake();
+      },
+      signal,
+    );
     listen(
       matchMedia("(prefers-reduced-motion: reduce)"),
       "change",
@@ -225,6 +250,16 @@ export function mountEnvironments(discovery, signal) {
       canvas.remove();
     };
   });
+  document
+    .querySelectorAll("[data-open-frozen]")
+    .forEach((link) =>
+      listen(
+        link,
+        "click",
+        () => document.querySelector('button[data-world="frozen"]').click(),
+        signal,
+      ),
+    );
   listen(
     signal,
     "abort",
